@@ -1,0 +1,20 @@
+cd lab6_os
+make -C src
+./scripts/calibrate_cpu.py --target 2.5
+./scripts/generate_io_files.py --files 20 --count 500000
+
+# 1 CPU VM
+ITER=80000000
+./scripts/measure.py --task cpu --mode seq --label 1cpu --repeats 10 --max-n 20 --cpu-iterations $ITER
+./scripts/measure.py --task cpu --mode par --label 1cpu --repeats 10 --max-n 20 --cpu-iterations $ITER
+./scripts/generate_io_files.py --files 20 --count 500000
+./scripts/measure.py --task io --mode seq --label 1cpu --repeats 10 --max-n 20
+./scripts/measure.py --task io --mode par --label 1cpu --repeats 10 --max-n 20
+
+# 2 CPU VM
+./scripts/measure.py --task cpu --mode seq --label 2cpu --repeats 10 --max-n 20 --cpu-iterations $ITER
+./scripts/measure.py --task cpu --mode par --label 2cpu --repeats 10 --max-n 20 --cpu-iterations $ITER
+./scripts/generate_io_files.py --files 20 --count 500000
+./scripts/measure.py --task io --mode seq --label 2cpu --repeats 10 --max-n 20
+./scripts/measure.py --task io --mode par --label 2cpu --repeats 10 --max-n 20
+./scripts/plot.py
